@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Sohna Putt</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+        }
+
+        /* Using your provided image as the background */
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('valentine_bg.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        #container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.5rem;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.8);
+            margin-bottom: 50px;
+            pointer-events: none;
+        }
+
+        .btn-group {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            height: 100px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.4rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.1s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            position: absolute;
+            left: 0;
+        }
+
+        #noBtn {
+            background-color: #808080;
+            color: white;
+            position: absolute;
+            right: 0;
+            z-index: 999;
+        }
+
+        #finalScene {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 1000;
+        }
+
+        .big-heart {
+            font-size: 12rem;
+            color: #ff4d6d;
+            animation: pulse 0.6s infinite alternate;
+            text-shadow: 0 0 50px rgba(255, 77, 109, 0.8);
+        }
+
+        .valentine-text {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff4d6d;
+            margin-top: 20px;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="background-overlay"></div>
+
+    <div id="container">
+        <h1>Will you be my <br>sohna putt?</h1>
+        <div class="btn-group">
+            <button id="yesBtn" class="btn">Yes</button>
+            <button id="noBtn" class="btn">No</button>
+        </div>
+    </div>
+
+    <div id="finalScene">
+        <div class="big-heart">❤️</div>
+        <div class="valentine-text">Happy Valentine's Day!</div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const container = document.getElementById('container');
+        const finalScene = document.getElementById('finalScene');
+
+        // Logic to make the NO button disappear and jump
+        function teleportNo() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            teleportNo();
+        });
+
+        noBtn.addEventListener('mouseover', teleportNo);
+        noBtn.addEventListener('click', teleportNo);
+
+        // Logic for YES button
+        yesBtn.addEventListener('click', () => {
+            // The "Blast" effect
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+
+            (function frame() {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return;
+
+                confetti({
+                    particleCount: 7,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.8 },
+                    colors: ['#ff4d6d', '#ffffff']
+                });
+                confetti({
+                    particleCount: 7,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.8 },
+                    colors: ['#ff4d6d', '#ffffff']
+                });
+
+                requestAnimationFrame(frame);
+            }());
+
+            // Hide original question and show heart
+            container.classList.add('hidden');
+            finalScene.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
